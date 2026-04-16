@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Codex Brain</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar" aria-label="Runtime status">
+        <div class="brand">
+          <img alt="" class="brand-mark" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAQAAAAAYLlVAAAAVklEQVR42u3PQQ0AIBDAMMC/5+ECjiYKenZ2gGQHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAb93gtd9Y6S1Xdd1Wm8lJAQAAAAAAAAAAAAAAAAAAAAAAAOwGZ8YCYwEuKXUAAAAASUVORK5CYII=">
+          <div>
+            <h1>Codex Brain</h1>
+            <p>Private local runtime</p>
+          </div>
+        </div>
+        <span id="status" class="status">Ready</span>
+      </section>
+
+      <section id="messages" class="messages" aria-live="polite">
+        <article class="message assistant">
+          <p>Send a runtime/admin request or a normal note. I will classify it, build a bounded packet, choose a route, and log the turn locally.</p>
+        </article>
+      </section>
+
+      <form id="chat-form" class="composer">
+        <label class="sr-only" for="message-input">Message</label>
+        <textarea id="message-input" name="message" rows="3" placeholder="Run Phase 10 health check"></textarea>
+        <button type="submit">Send</button>
+      </form>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

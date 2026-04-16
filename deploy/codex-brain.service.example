@@ -1,0 +1,16 @@
+[Unit]
+Description=Codex Brain private chat runtime
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/codex-brain
+EnvironmentFile=/opt/codex-brain/deploy/codex-brain.env
+ExecStart=/usr/bin/python3 -m codex_brain_runtime serve
+Restart=on-failure
+RestartSec=5
+User=codex
+Group=codex
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,105 @@
+{
+  "vault_root": ".",
+  "active_phase_dir": "phases/phase-14-external-capability-deployment",
+  "artifact_paths": [
+    "HANDOFF.md",
+    "STATE.md",
+    "PROJECT.md",
+    "ROADMAP.md",
+    "REQUIREMENTS.md",
+    "SESSION-LOG.md"
+  ],
+  "logs_dir": "05-system/logs",
+  "external_side_effects_enabled": false,
+  "chat": {
+    "host": "127.0.0.1",
+    "port": 8765,
+    "access_token": "local-dev-token",
+    "session_log_dir": "05-system/logs",
+    "public_name": "Codex Brain"
+  },
+  "model_registry": {
+    "last_verified": "2026-04-15",
+    "verification_basis": "runtime session capability list and official OpenAI model documentation checked during Phase 14; provider calls are still not invoked by the local runtime",
+    "routes": [
+      {
+        "tier": "local-rules",
+        "provider": "local-runtime",
+        "model": "deterministic-rules",
+        "context_limit": null,
+        "tool_support": "local-code-only",
+        "structured_output": "high",
+        "privacy": "local only",
+        "cost_class": "none",
+        "latency_class": "low",
+        "availability": "available",
+        "fallback_tier": null
+      },
+      {
+        "tier": "economy",
+        "provider": "openai",
+        "model": "gpt-5.4-nano",
+        "context_limit": null,
+        "tool_support": "configured-provider-route-not-invoked",
+        "structured_output": "high",
+        "privacy": "do not send sensitive vault context without explicit approval",
+        "cost_class": "low",
+        "latency_class": "medium",
+        "availability": "configured",
+        "fallback_tier": "standard"
+      },
+      {
+        "tier": "standard",
+        "provider": "openai",
+        "model": "gpt-5.4-mini",
+        "context_limit": null,
+        "tool_support": "configured-provider-route-not-invoked",
+        "structured_output": "high",
+        "privacy": "do not send sensitive vault context without explicit approval",
+        "cost_class": "medium",
+        "latency_class": "medium",
+        "availability": "configured",
+        "fallback_tier": "strong"
+      },
+      {
+        "tier": "strong",
+        "provider": "openai",
+        "model": "gpt-5.4",
+        "context_limit": 1000000,
+        "tool_support": "configured-provider-route-not-invoked",
+        "structured_output": "high",
+        "privacy": "requires explicit approval before sensitive vault context",
+        "cost_class": "high",
+        "latency_class": "medium",
+        "availability": "configured",
+        "fallback_tier": "frontier"
+      },
+      {
+        "tier": "frontier",
+        "provider": "openai",
+        "model": "gpt-5.4",
+        "context_limit": 1000000,
+        "tool_support": "configured-provider-route-not-invoked",
+        "structured_output": "high",
+        "privacy": "requires explicit approval before sensitive vault context",
+        "cost_class": "high",
+        "latency_class": "high",
+        "availability": "configured",
+        "fallback_tier": null
+      },
+      {
+        "tier": "second-pass",
+        "provider": "openai",
+        "model": "gpt-5.4",
+        "context_limit": 1000000,
+        "tool_support": "configured-provider-route-not-invoked",
+        "structured_output": "high",
+        "privacy": "use for review of high-risk local changes; provider call still requires explicit runtime path",
+        "cost_class": "high",
+        "latency_class": "high",
+        "availability": "configured",
+        "fallback_tier": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+# Sample Log
+
+Trace: test

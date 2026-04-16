@@ -1,0 +1,126 @@
+# Phase 5 Verification
+
+## Checks
+
+- P5-T1 check: one v1 primary operating path is defined
+  - result: pass
+  - evidence: private VPS-hosted browser chat is selected in `RESEARCH.md`
+- P5-T1 check: primary channel does not replace Obsidian or markdown as durable source of truth
+  - result: pass
+  - evidence: channel ownership explicitly excludes durable memory truth, task state, project truth, profile facts, decisions, schedule truth, reminder records, capability approvals, and model routing policy
+- P5-T1 check: side-effectful channels remain deferred
+  - result: pass
+  - evidence: SMS, email, chat bots, OS notifications, external calendar, voice, and unsolicited external notifications are not v1 primary surfaces
+- P5-T1 check: later Phase 5 tasks retain their boundaries
+  - result: pass
+  - evidence: context loading, writeback, background jobs, logs/traces, and model routing are explicitly left to `P5-T3` through `P5-T7`
+- P5-T2 check: role modes preserve one companion identity
+  - result: pass
+  - evidence: cofounder, coach, assistant, and friend are defined as task lenses inside one companion, not separate identities or bots
+- P5-T2 check: role modes share memory and artifact ownership
+  - result: pass
+  - evidence: all modes route durable outputs through the same canonical note owners and may not create role-specific folders or note types
+- P5-T2 check: truth-first behavior is stable across modes
+  - result: pass
+  - evidence: friend mode cannot become agreement mode, coach mode cannot become pressure, cofounder mode cannot become overconfidence, and assistant mode cannot hide consequential decisions
+- P5-T2 check: permission boundaries are role-independent
+  - result: pass
+  - evidence: permissions remain capability-based, and side-effectful actions still require Phase 6 capability records
+- P5-T2 check: preference and profile updates remain governed
+  - result: pass
+  - evidence: preference learning still follows observed signal -> inferred preference candidate -> repeated evidence or explicit confirmation -> stable profile update
+- P5-T3 check: active context has a bounded loading order
+  - result: pass
+  - evidence: context packet order is runtime contracts -> session anchors -> explicit request context -> active operating context -> owning artifacts -> supporting evidence -> broader search only if needed
+- P5-T3 check: session anchors recover current work predictably
+  - result: pass
+  - evidence: anchors include today's daily note, Active Priorities, current weekly review, Schedule Outlook when present, and runtime logs as defined by P5-T6
+- P5-T3 check: loading follows ownership boundaries
+  - result: pass
+  - evidence: indexes provide visibility while tasks, plans, projects, decisions, profile notes, research, sources, and captures own truth
+- P5-T3 check: chat history is not durable memory
+  - result: pass
+  - evidence: session turns can support local coherence, but durable recovery across sessions must come from markdown artifacts
+- P5-T3 check: context loading is scoped by request class
+  - result: pass
+  - evidence: request classes define minimum context for general conversation, capture, daily sync, priority review, reminder review, task/plan updates, decisions, profile questions, research, and runtime/admin questions
+- P5-T4 check: runtime outputs have explicit persistence paths
+  - result: pass
+  - evidence: every output routes to ephemeral response, proposal pending confirmation, or durable writeback
+- P5-T4 check: durable writeback uses canonical owners
+  - result: pass
+  - evidence: owner mapping covers capture, daily, task, plan, project, decision, profile, research, knowledge, index, capability, and log writebacks
+- P5-T4 check: direct writeback is bounded
+  - result: pass
+  - evidence: direct writes require clear owner, loaded context, clear evidence, additive/routine edit, and no hidden consequential truth change
+- P5-T4 check: consequential changes require confirmation or proposal
+  - result: pass
+  - evidence: stable profile truth, project direction, runtime behavior, capability boundaries, consequential state changes, merges, archives, corrections, and deletion require confirmation
+- P5-T4 check: evidence and provenance survive writeback
+  - result: pass
+  - evidence: downstream notes link to supporting artifacts, origin `## Outputs` is updated only after downstream notes exist, and conversation-derived durable claims prefer capture or daily signal before owner update
+- P5-T5 check: recurring jobs are explicit and bounded
+  - result: pass
+  - evidence: v1 job list includes startup, daily anchor prep, reminder scan, schedule visibility refresh, priority staleness, review-after scan, inbox triage, weekly preparation, orphaned proposals, and runtime drift check
+- P5-T5 check: jobs are not notification infrastructure
+  - result: pass
+  - evidence: jobs may prepare primary-channel prompts but may not send SMS, email, push, OS, chat-app, or external calendar notifications
+- P5-T5 check: jobs inherit writeback limits
+  - result: pass
+  - evidence: direct job writes are limited to low-risk template creation, visibility refreshes, review signals, and obvious review reasons; consequential changes require proposal or confirmation
+- P5-T5 check: reminder jobs prepare candidates without nagging
+  - result: pass
+  - evidence: reminder scan prepares one-to-three candidates, suppresses repeated/no-owner reminders, and does not update `Last surfaced` until actually shown
+- P5-T5 check: Phase 6 side effects remain deferred
+  - result: pass
+  - evidence: external notifications, external calendar read/write, autonomous research runs, side-effectful tools, and agent/person outreach remain Phase 6 capability work
+- P5-T6 check: operational evidence has a canonical owner
+  - result: pass
+  - evidence: operational evidence is stored in `log` notes under `05-system/logs/`; optional audit dashboards are `index` notes with visibility only
+- P5-T6 check: traces do not create a new durable note type
+  - result: pass
+  - evidence: traces are structured entries inside log notes, and `trace`/`job` note types are explicitly rejected
+- P5-T6 check: context, writebacks, proposals, jobs, reminders, and failures are inspectable
+  - result: pass
+  - evidence: minimum log-entry fields cover loaded context, artifacts read, decision basis, outputs, writes, confirmations, suppressions, errors, and next review
+- P5-T6 check: logs do not become durable truth owners
+  - result: pass
+  - evidence: logs explain runtime behavior while tasks, plans, projects, decisions, profile notes, research, captures, sources, and indexes retain their existing ownership boundaries
+- P5-T6 check: restart recovery does not depend on chat transcript memory alone
+  - result: pass
+  - evidence: startup recovery reads state, handoff, active contracts, latest session/background/failure logs, open proposals, today's daily note, and Active Priorities
+- P5-T6 check: model-routing evidence is prepared for routing policy
+  - result: pass
+  - evidence: routing fields are reserved for model/provider, reasoning effort, routing reason, task risk, ambiguity, blast radius, and capability class, and `P5-T7` now defines how those fields are used
+- P5-T7 check: routine, deep reasoning, and high-risk work have explicit routing expectations
+  - result: pass
+  - evidence: routing table maps casual conversation, capture, classification, daily sync, reminders, task/plan updates, project decisions, profile candidates, research synthesis, runtime admin, background jobs, self-evolution proposals, and capability execution to tier, effort, verification, and escalation expectations
+- P5-T7 check: routing is model-agnostic and does not hardcode unstable provider choices
+  - result: pass
+  - evidence: P5-T7 uses abstract tiers and requires runtime provider registry refresh instead of durable "best free model" names
+- P5-T7 check: role mode does not override risk or permission boundaries
+  - result: pass
+  - evidence: assistant, coach, cofounder, and friend routing implications preserve P5-T2 identity, truth, ownership, and capability boundaries
+- P5-T7 check: lower-cost routes require verification gates before durable mutation
+  - result: pass
+  - evidence: verification gates cover capture, classification, summaries, task/plan updates, reminders, profile candidates, project/decision proposals, logs, and runtime policy changes
+- P5-T7 check: sensitive context and provider boundaries are explicit
+  - result: pass
+  - evidence: profile notes, daily notes, relationship context, secrets, health/legal/financial/employment-sensitive material, private captures, and capability records require minimized or trusted routing
+- P5-T7 check: routing decisions are inspectable
+  - result: pass
+  - evidence: routing log fields cover route ID, task class, role mode, risk, ambiguity, blast radius, capability class, selected tier, reasoning effort, routing reason, gates, and fallback
+- Phase 5 exit check: runtime and persistence design is complete enough for the next phase
+  - result: pass
+  - evidence: Phase 5 now defines primary surface, one-companion behavior, context loading, writeback, recurring jobs, inspectability, and model/reasoning routing
+- simulate several interactions across a day
+- test restart recovery
+- test whether outputs land in the correct local artifacts
+- test whether different role modes preserve shared context and permission boundaries
+- test reasoning-effort routing against routine, ambiguous, and high-risk task examples
+
+## Demo Or Walkthrough
+
+- demo an end-to-end interaction loop
+- explain what persists across restarts
+- handhold guide: how to use the first VPS-hosted companion surface
